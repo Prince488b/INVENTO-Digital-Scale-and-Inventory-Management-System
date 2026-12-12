@@ -1,0 +1,158 @@
+/* =========================================
+   INVENTO - STOCK MANAGEMENT
+========================================= */
+
+.stock-content {
+    padding-bottom: 35px;
+}
+
+.stock-stats {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-bottom: 25px;
+}
+
+.stock-table-card {
+    margin-bottom: 22px;
+    overflow: hidden;
+}
+
+.stock-card-heading {
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.stock-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f8fafc;
+    border: 1px solid #e5eaf0;
+    border-radius: 8px;
+    padding: 0 11px;
+    min-width: 190px;
+}
+
+.stock-search i {
+    color: #8995a7;
+    font-size: 13px;
+}
+
+.stock-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 10px 0;
+    color: #26344d;
+    font-size: 12px;
+}
+
+.movement-filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.movement-filters select {
+    border: 1px solid #e5eaf0;
+    border-radius: 8px;
+    padding: 9px 12px;
+    background: white;
+    color: #526179;
+    font-size: 12px;
+    outline: none;
+}
+
+.stock-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.stock-status.available {
+    color: #168454;
+    background: #e3f7ee;
+}
+
+.stock-status.low {
+    color: #bd7620;
+    background: #fff1df;
+}
+
+.stock-status.out {
+    color: #cf4545;
+    background: #ffe9e9;
+}
+
+.movement-type {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.movement-type.purchase {
+    color: #168454;
+    background: #e3f7ee;
+}
+
+.movement-type.sale {
+    color: #3778df;
+    background: #e9f1ff;
+}
+
+.stock-table-footer {
+    padding-top: 13px;
+    color: #8995a7;
+    font-size: 11px;
+}
+
+.stock-empty {
+    padding: 25px !important;
+    color: #8995a7 !important;
+    text-align: center;
+}
+
+@media (max-width: 1200px) {
+    .stock-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .stock-content {
+        padding: 22px 16px;
+    }
+
+    .stock-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stock-card-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .stock-search,
+    .movement-filters {
+        width: 100%;
+    }
+
+    .movement-filters select {
+        flex: 1;
+    }
+
+    .topbar {
+        padding: 20px 16px;
+    }
+}
+
+@media (max-width: 420px) {
+    .stock-stats {
+        grid-template-columns: 1fr;
+    }
+}

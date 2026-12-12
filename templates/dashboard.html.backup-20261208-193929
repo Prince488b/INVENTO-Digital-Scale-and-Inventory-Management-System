@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Invento</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+
+    <!-- Dashboard CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <span class="brand-icon">I</span>
+                <span>INVENTO</span>
+            </div>
+
+            <div class="sidebar-menu">
+
+                <p class="menu-heading">MAIN MENU</p>
+
+                <a href="/dashboard" class="menu-link active">
+                    <i class="bi bi-grid"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="/products" class="menu-link">
+                    <i class="bi bi-box-seam"></i>
+                    <span>Products</span>
+                </a>
+
+                <a href="/categories" class="menu-link">
+                    <i class="bi bi-tags"></i>
+                    <span>Categories</span>
+                </a>
+
+                <a href="/suppliers" class="menu-link">
+                    <i class="bi bi-people"></i>
+                    <span>Suppliers</span>
+                </a>
+
+                <p class="menu-heading">TRANSACTIONS</p>
+
+                <a href="/purchases" class="menu-link">
+                    <i class="bi bi-cart-plus"></i>
+                    <span>Purchases</span>
+                </a>
+
+                <a href="/sales" class="menu-link">
+                    <i class="bi bi-cart-check"></i>
+                    <span>Sales</span>
+                </a>
+
+                <p class="menu-heading">MANAGEMENT</p>
+
+                <a href="/stock" class="menu-link">
+                    <i class="bi bi-boxes"></i>
+                    <span>Stock Management</span>
+                </a>
+
+                <a href="/reports" class="menu-link">
+                    <i class="bi bi-graph-up"></i>
+                    <span>Reports</span>
+                </a>
+
+                <a href="#" class="menu-link">
+                    <i class="bi bi-person-gear"></i>
+                    <span>Users</span>
+                </a>
+
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-user">
+                    <div class="user-avatar">P</div>
+
+                    <div class="user-details">
+                        <strong id="userName">Admin</strong>
+                        <small id="userRole">Administrator</small>
+                    </div>
+                </div>
+
+                <button id="logoutButton" class="logout-button">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main content -->
+        <main class="main-content">
+
+            <!-- Top navigation -->
+            <header class="topbar">
+
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Welcome back! Here's what's happening with your store.</p>
+                </div>
+
+                <div class="topbar-right">
+
+                    <button type="button" class="current-date calendar-trigger"
+                            id="currentDate" aria-label="Open 2026 transaction calendar"
+                            title="Open transaction calendar"></button>
+
+                    <div class="notification-icon">
+                        <i class="bi bi-bell"></i>
+                    </div>
+
+                    <div class="topbar-avatar">P</div>
+
+                </div>
+
+            </header>
+
+
+            <!-- Dashboard content -->
+            <section class="dashboard-content">
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Overview</h3>
+                        <p>Here's your business summary.</p>
+                    </div>
+
+                    <button class="refresh-button" id="refreshButton">
+                        <i class="bi bi-arrow-clockwise"></i>
+                        Refresh
+                    </button>
+                </div>
+
+
+                <!-- Summary cards -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Products</span>
+                            <div class="stat-icon blue">
+                                <i class="bi bi-box-seam"></i>
+                            </div>
+                        </div>
+
+                        <h3 id="totalProducts">--</h3>
+                        <small>Products in inventory</small>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Sales</span>
+                            <div class="stat-icon green">
+                                <i class="bi bi-cart-check"></i>
+                            </div>
+                        </div>
+
+                        <h3 id="totalSales">--</h3>
+                        <small>Recorded sales</small>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Suppliers</span>
+                            <div class="stat-icon purple">
+                                <i class="bi bi-people"></i>
+                            </div>
+                        </div>
+
+                        <h3 id="totalSuppliers">--</h3>
+                        <small>Registered suppliers</small>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Revenue</span>
+                            <div class="stat-icon orange">
+                                <i class="bi bi-currency-rupee"></i>
+                            </div>
+                        </div>
+
+                        <h3 id="totalRevenue">₹0</h3>
+                        <small>Revenue from sales</small>
+                    </div>
+
+                </div>
+
+
+                <!-- Second row -->
+                <div class="stats-grid secondary-stats">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Categories</span>
+                            <div class="stat-icon blue">
+                                <i class="bi bi-tags"></i>
+                            </div>
+                        </div>
+
+                        <h3 id="totalCategories">--</h3>
+                        <small>Product categories</small>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Purchases</span>
+                            <div class="stat-icon purple">
+                                <i class="bi bi-bag-check"></i>
+                            </div>
+                        </div>
+
+                        <h3 id="totalPurchases">--</h3>
+                        <small>Recorded purchases</small>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Purchase Amount</span>
+                            <div class="stat-icon orange">
+                                <i class="bi bi-wallet2"></i>
+                            </div>
+                        </div>
+
+                        <h3 id="totalPurchaseAmount">₹0</h3>
+                        <small>Total purchase value</small>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Low Stock Items</span>
+                            <div class="stat-icon red">
+                                <i class="bi bi-exclamation-triangle"></i>
+                            </div>
+                        </div>
+
+                        <h3 id="lowStockCount">--</h3>
+                        <small>Products needing attention</small>
+                    </div>
+
+                </div>
+
+
+                <!-- Charts -->
+                <div class="charts-grid">
+
+                    <div class="dashboard-card">
+                        <div class="card-heading">
+                            <div>
+                                <h4>Sales Overview</h4>
+                                <p>Recent sales activity</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="salesChart"></canvas>
+                        </div>
+                    </div>
+
+
+                    <div class="dashboard-card">
+                        <div class="card-heading">
+                            <div>
+                                <h4>Inventory Overview</h4>
+                                <p>Stock status</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="inventoryChart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- Tables -->
+                <div class="tables-grid">
+
+                    <div class="dashboard-card">
+
+                        <div class="card-heading">
+                            <div>
+                                <h4>Recent Sales</h4>
+                                <p>Latest sales transactions</p>
+                            </div>
+
+                            <a href="#">View all</a>
+                        </div>
+
+                        <div class="table-responsive">
+
+                            <table class="table dashboard-table">
+                                <thead>
+                                    <tr>
+                                        <th>Invoice</th>
+                                        <th>Product</th>
+                                        <th>Quantity</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="recentSalesTable">
+                                    <tr>
+                                        <td colspan="4" class="text-center">
+                                            Loading sales...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="dashboard-card">
+
+                        <div class="card-heading">
+                            <div>
+                                <h4>Low Stock Alerts</h4>
+                                <p>Products that need restocking</p>
+                            </div>
+
+                            <span class="alert-badge">Attention</span>
+                        </div>
+
+                        <div class="table-responsive">
+
+                            <table class="table dashboard-table">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Stock</th>
+                                        <th>Reorder Level</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="lowStockTable">
+                                    <tr>
+                                        <td colspan="3" class="text-center">
+                                            Loading inventory...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div id="dashboardMessage" class="dashboard-message"></div>
+
+                <footer class="dashboard-footer">
+                    © 2026 Invento. All rights reserved.
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- 2026 Transaction Calendar -->
+    <div class="calendar-overlay" id="calendarOverlay" aria-hidden="true">
+        <section class="calendar-modal" role="dialog"
+                 aria-modal="true" aria-labelledby="calendarTitle">
+
+            <div class="calendar-modal-header">
+                <div>
+                    <h3 id="calendarTitle">Business Calendar</h3>
+                    <p>View your daily sales and purchases</p>
+                </div>
+                <button type="button" class="calendar-close"
+                        id="calendarClose" aria-label="Close calendar">&times;</button>
+            </div>
+
+            <div class="calendar-layout">
+                <div class="calendar-main">
+                    <div class="calendar-month-navigation">
+                        <button type="button" id="previousMonth"
+                                aria-label="Previous month">&lsaquo;</button>
+                        <h4 id="calendarMonth">January 2026</h4>
+                        <button type="button" id="nextMonth"
+                                aria-label="Next month">&rsaquo;</button>
+                    </div>
+
+                    <div class="calendar-weekdays">
+                        <span>Sun</span><span>Mon</span><span>Tue</span>
+                        <span>Wed</span><span>Thu</span><span>Fri</span>
+                        <span>Sat</span>
+                    </div>
+
+                    <div class="calendar-days" id="calendarDays"></div>
+
+                    <div class="calendar-legend">
+                        <span><i class="sales-dot"></i> Sales</span>
+                        <span><i class="purchases-dot"></i> Purchases</span>
+                        <span><i class="both-dot"></i> Both</span>
+                    </div>
+                </div>
+
+                <aside class="calendar-details">
+                    <h4 id="selectedDateTitle">Select a date</h4>
+
+                    <div class="calendar-total-grid">
+                        <div>
+                            <span>Sales Revenue</span>
+                            <strong id="daySalesTotal">₹0</strong>
+                        </div>
+                        <div>
+                            <span>Purchase Amount</span>
+                            <strong id="dayPurchaseTotal">₹0</strong>
+                        </div>
+                    </div>
+
+                    <div id="calendarTransactionDetails"
+                         class="calendar-transaction-details">
+                        <p>Select a date to view transactions.</p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Dashboard JavaScript -->
+    <script
+        src="{{ url_for('static', filename='js/dashboard.js') }}"
+        defer>
+    </script>
+
+</body>
+</html>
